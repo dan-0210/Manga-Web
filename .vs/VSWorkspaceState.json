@@ -1,0 +1,16 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\app",
+    "\\app\\Controllers",
+    "\\app\\Views",
+    "\\app\\Views\\details",
+    "\\app\\Views\\home",
+    "\\app\\Views\\templates",
+    "\\public",
+    "\\public\\css",
+    "\\public\\js"
+  ],
+  "SelectedNode": "\\public\\css\\style.css",
+  "PreviewInSolutionExplorer": false
+}

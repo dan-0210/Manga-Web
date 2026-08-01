@@ -1,0 +1,19 @@
+/* ✅ THÊM vào CSS section: */
+#avatar-container {
+    position: relative;
+    display: inline-block;
+}
+
+#avatar-container .avatar-main {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+/* Đảm bảo chỉ có 1 avatar element */
+#avatar-container > .avatar-main:not(:first-child) {
+    display: none !important;
+}
+
+#avatar-container > img + div {
+    display: none !important;
+}

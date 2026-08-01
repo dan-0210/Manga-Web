@@ -1,0 +1,351 @@
+/* Search Page Layout */
+.search-page {
+    min-height: 100vh;
+    background: transparent;
+}
+
+/* Search Header */
+.search-header {
+    background: transparent;
+    color: white;
+    padding: 2rem 0;
+    border-radius: 0 0 1rem 1rem;
+}
+
+.search-title {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.search-query {
+    font-size: 1.1rem;
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* Empty State */
+.empty-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+}
+
+.empty-content {
+    text-align: center;
+    max-width: 500px;
+    padding: 2rem;
+    background: var(--bs-body-bg);
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.empty-icon {
+    font-size: 4rem;
+    color: var(--bs-primary);
+    margin-bottom: 1.5rem;
+}
+
+.empty-title {
+    color: var(--bs-heading-color);
+    margin-bottom: 1rem;
+}
+
+.empty-description {
+    color: var(--bs-secondary-color);
+    margin-bottom: 1.5rem;
+}
+
+.empty-suggestions {
+    text-align: left;
+    background: var(--bs-secondary-bg);
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.empty-suggestions h5 {
+    color: var(--bs-heading-color);
+    margin-bottom: 0.5rem;
+}
+
+.empty-suggestions ul {
+    margin: 0;
+    padding-left: 1.2rem;
+}
+
+.empty-suggestions li {
+    color: var(--bs-secondary-color);
+    margin-bottom: 0.25rem;
+}
+
+/* Manga Cards */
+.manga-card {
+    background: var(--bs-body-bg);
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border: 1px solid var(--bs-border-color);
+    display: flex;
+    flex-direction: column;
+}
+
+.manga-card:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    border-color: var(--bs-primary);
+}
+
+/* Card Image Container */
+.card-image-container {
+    position: relative;
+    width: 100%;
+    padding-top: 140%; /* 5:7 aspect ratio */
+    overflow: hidden;
+    background: var(--bs-secondary-bg);
+}
+
+.card-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.manga-card:hover .card-image {
+    transform: scale(1.05);
+}
+
+.card-image-placeholder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--bs-secondary-bg), var(--bs-tertiary-bg));
+    color: var(--bs-secondary-color);
+    font-size: 2rem;
+}
+
+/* Status Badge */
+#status-badge-search {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 1rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    z-index: 2;
+}
+
+.status-ongoing {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+}
+
+.status-completed {
+    background: linear-gradient(135deg, #007bff, #6610f2);
+    color: white;
+}
+
+.status-hiatus {
+    background: linear-gradient(135deg, #ffc107, #fd7e14);
+    color: white;
+}
+
+.status-dropped {
+    background: linear-gradient(135deg, #dc3545, #e83e8c);
+    color: white;
+}
+
+/* Rating Badge */
+.rating-badge {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background: rgba(0, 0, 0, 0.8);
+    color: #ffd700;
+    padding: 0.25rem 0.5rem;
+    border-radius: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    z-index: 2;
+}
+
+/* Card Overlay */
+.card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        transparent 60%,
+        rgba(0, 0, 0, 0.8) 100%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+}
+
+.manga-card:hover .card-overlay {
+    opacity: 1;
+}
+
+.overlay-actions {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    right: 1rem;
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.overlay-actions .btn {
+    flex: 1;
+    border-radius: 0.5rem;
+    font-weight: 600;
+}
+
+.overlay-actions .btn:last-child {
+    flex: 0 0 auto;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Card Content */
+.card-content {
+    padding: 1rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.manga-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+    height: 2.6em;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.manga-title a {
+    color: var(--bs-heading-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.manga-title a:hover {
+    color: var(--bs-primary);
+}
+
+/* Meta Information */
+.manga-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--bs-secondary-color);
+}
+
+.manga-meta i {
+    width: 12px;
+    text-align: center;
+    color: var(--bs-primary);
+}
+
+/* Genres */
+.manga-genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin-bottom: 0.75rem;
+}
+
+.genre-tag {
+    background: var(--bs-primary);
+    color: white;
+    padding: 0.2rem 0.5rem;
+    border-radius: 1rem;
+    font-size: 0.65rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
+
+.genre-more {
+    background: var(--bs-secondary);
+    cursor: help;
+}
+
+/* Dark theme adjustments */
+html[data-bs-theme="dark"] .manga-card {
+    background: transparent;
+    border-color: var(--bs-border-color-translucent);
+}
+
+html[data-bs-theme="dark"] .search-header {
+    background: transparent;
+}
+
+html[data-bs-theme="dark"] .empty-content {
+    background: var(--bs-dark);
+}
+
+html[data-bs-theme="dark"] .card-image-placeholder {
+    background: linear-gradient(135deg, var(--bs-secondary-bg), var(--bs-tertiary-bg));
+}
+
+/* Bookmark button states */
+.btn.bookmarked {
+    background-color: var(--bs-warning) !important;
+    border-color: var(--bs-warning) !important;
+    color: var(--bs-dark) !important;
+}
+
+/* Loading animation */
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.card-image.lazy {
+    animation: pulse 1.5s infinite;
+}
+
+#read-now-insearch{
+    height: 2.5rem;
+    width: 8rem !important;
+    bottom: 1rem;
+    right: 1rem;
+    background: var(--bs-primary);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
